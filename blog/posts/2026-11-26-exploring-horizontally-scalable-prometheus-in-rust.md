@@ -13,7 +13,7 @@ Let's get the most important expectation straight right at the top. **No, Promet
 
 <!-- more -->
 
-Because headlines on the Internet love turning any Rust mention into "everything is changing tomorrow," several maintainers at the DevSummit asked us to communicate clearly from day one. So here is the full picture of why we made this decision, how we are protecting single-node Prometheus, and what it means for users and contributors across Prometheus, Thanos, Cortex, and beyond.
+In this blog post, we go over the full picture of why we made this decision, how we are protecting single-node Prometheus, and what it means for users and contributors across Prometheus, Thanos, Cortex, and beyond.
 
 ## Why Now, and Why Under Prometheus?
 

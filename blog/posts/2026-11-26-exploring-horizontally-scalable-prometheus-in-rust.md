@@ -94,6 +94,6 @@ If you want to follow along or help build this component by component:
 
 * Read the full merged [PROM-116 proposal](https://github.com/prometheus/proposals/blob/main/proposals/0116-horizontally-scalable-prometheus.md) and review [PROM-115](https://github.com/prometheus/proposals/pull/115) (establishing Prometheus SIG governance, which our SIG charter builds on).
 * Join `#prometheus-rs-sig` on the CNCF Slack and check out the [Prometheus.rs SIG meeting notes](https://docs.google.com/document/d/1uZjrWeAfRaN6fIp4L7pd-lMqc650bClJeg7jGO3gerE/edit).
-* Contribute code, benchmarks, or **PR reviews** (often the most impactful help!) to [prometheus/scrape.rs](https://github.com/prometheus/scrape.rs), [prometheus-community/promql-rs](https://github.com/prometheus-community/promql-rs), and [prometheus/compliance](https://github.com/prometheus/compliance).
+* Contribute code, benchmarks, or **PR reviews** (often the most impactful help!) to [prometheus/scrape.rs](https://github.com/prometheus/scrape.rs), [prometheus-community/promql-rs](https://github.com/prometheus-community/promql-rs), and [prometheus/compliance](https://github.com/prometheus/compliance). Contributors with experience in columnar storage, Apache DataFusion, and SIMD optimization are especially welcome.
 
 We plan to share regular, honest progress updates as individual crates mature and hit real benchmarks and roadblocks. See you in open source!

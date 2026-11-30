@@ -1,5 +1,5 @@
 ---
-title: "Exploring Horizontally Scalable Prometheus in Rust"
+title: "Exploring Distributed Prometheus.rs: Horizontally Scalable Metrics in Rust"
 created_at: 2026-11-26
 kind: article
 author_name: "Bartłomiej Płotka (@bwplotka), Jan Fajerski (@jan--f)"
@@ -7,7 +7,7 @@ author_name: "Bartłomiej Płotka (@bwplotka), Jan Fajerski (@jan--f)"
 
 At the [November 2026 Prometheus DevSummit](https://docs.google.com/document/d/1uurQCi5iVufhYHGlBZ8mJMK_freDFKPG0iYBQqJ9fvA/edit), the Prometheus community reached consensus on [PROM-116: Horizontally scalable Prometheus in Rust](https://github.com/prometheus/proposals/blob/main/proposals/0116-horizontally-scalable-prometheus.md) and merged the proposal.
 
-Let's get the most important expectation straight right at the top. **No, Prometheus is not being rewritten in Rust next month, and Go `prometheus/prometheus` is not going anywhere.** What we agreed on is something more deliberate and, honestly, much more exciting: opening space under Prometheus governance for Rust and columnar storage experiments with horizontally scalable scope, incubated in our secondary GitHub organization at `prometheus-community/prometheus.rs`.
+Let's get the most important expectation straight right at the top. **No, Prometheus is not being rewritten in Rust next month, and Go `prometheus/prometheus` is not going anywhere.** What we agreed on is something more deliberate and, honestly, much more exciting: opening space under Prometheus governance for **Distributed Prometheus.rs**, an experiment in Rust and columnar storage with horizontally scalable scope, incubated in our secondary GitHub organization at `prometheus-community/prometheus.rs`.
 
 <!-- more -->
 
@@ -37,7 +37,7 @@ With this much excitement and activity in Observability and Database communities
 
 ## The architecture: modular crates first, two modes on top
 
-A key point from reviews on [PR #116](https://github.com/prometheus/proposals/pull/116) is that this effort is not only about horizontal scale. The core idea is building **small, standalone, separately published Rust crates** with strict boundaries, then composing them into both a single-node binary and opt-in distributed components.
+A key point from reviews on [PR #116](https://github.com/prometheus/proposals/pull/116) is that Distributed Prometheus.rs is not only about horizontal scale. The core idea is building **small, standalone, separately published Rust crates** with strict boundaries, then composing them into both a single-node binary and opt-in distributed components.
 
 [![PROM-116 governance, repository, and deployment architecture overview](/assets/blog/2026-11-26/architecture-overview.png)](/assets/blog/2026-11-26/architecture-overview.png)
 
@@ -60,7 +60,7 @@ We reached consensus to incubate in **`prometheus-community/prometheus.rs`** ins
 
 ## Protecting single-node Prometheus
 
-Let's be explicit: **whenever the interests of single-node Prometheus and horizontally scalable Prometheus conflict, single-node Prometheus comes first.**
+Let's be explicit: **whenever the interests of single-node Prometheus and Distributed Prometheus.rs conflict, single-node Prometheus comes first.**
 
 Instead of relying on goodwill alone, PROM-116 puts five concrete guardrails in place from day one:
 
@@ -77,7 +77,7 @@ To prevent long-term maintenance decay, distributed components also cannot move 
 If you run Prometheus, Thanos, Cortex, or Mimir in production today, here is the practical takeaway:
 
 * **Go `prometheus/prometheus` keeps running as usual.** Its scope does not change, it will not take on clustering, and new features (like native metadata, delta temporality, and composite sample storage) continue landing there first. Experimental Go features behind feature flags do not require an immediate Rust port.
-* **No graduation plan.** `prometheus-community/prometheus.rs` is an experiment for now. Any decision on whether or how it graduates into the primary `prometheus` organization is a future effort.
+* **No graduation plan.** Distributed Prometheus.rs in `prometheus-community/prometheus.rs` is an experiment for now. Any decision on whether or how it graduates into the primary `prometheus` organization is a future effort.
 * **No deprecation timeline for Go Prometheus.** Whether, when, or how Go Prometheus might ever be deprecated is a decision that is completely out of scope for PROM-116 and belongs solely to `prometheus/prometheus` maintainers.
 * **`prometheus/compliance` is the contract.** Before leaving `[EXPERIMENTAL]`, components must pass performance benchmarks and shared conformance and interoperability suites for PromQL, OpenMetrics, Remote Write, OTLP ingestion, and HTTP APIs. The SIG will also track missing stable features openly in a compatibility gap list.
 * **Thanos and Cortex remain independent CNCF projects.** A Prometheus proposal cannot bind Thanos or Cortex. Their future belongs solely to their maintainers, and their communities are welcome to collaborate under Prometheus and adopt Rust crates incrementally. Similarly, PROM-116 makes no assumptions or promises about Grafana Mimir, while welcoming interested contributors.

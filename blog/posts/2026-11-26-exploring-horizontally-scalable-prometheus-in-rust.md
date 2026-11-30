@@ -48,15 +48,6 @@ There are two practical reasons we are focusing on reusable crates first:
 
 Just as importantly, **single-node Prometheus will not be a special case** where it runs a dozen distributed microservices in one process. The monolith will compose dedicated single-node components on top of the same core crates, with zero external coordination services required.
 
-## Why Incubate in `prometheus-community/prometheus.rs`?
-
-One of the most thoughtful debates on PR #116 and at the DevSummit was where the repository should live: directly in `prometheus/prometheus.rs`, or in the secondary `prometheus-community` organization.
-
-Personally, I initially argued for `prometheus/prometheus.rs` so we could rally everyone in one spot. But other maintainers raised a sharp point about the [second-system effect](https://en.wikipedia.org/wiki/Second-system_effect) (think Perl 6 or Python 3) and user trust. People rely on Prometheus to wake them up when production breaks. Even if a repo carries an `[EXPERIMENTAL]` label, hosting it under the primary `prometheus` GitHub organization potentially creates unrealistic expectations that everything is about to switch over or is already production-hardened.
-
-We reached consensus to incubate in **`prometheus-community/prometheus.rs`** instead. That gives us the best of both worlds: one shared Apache-2.0 monorepo under Prometheus governance and the Prometheus.rs SIG, with honest expectations while we establish and verify new architectures and components.
-
-**At this point, there is no graduation plan.** `prometheus-community/prometheus.rs` is an experiment for now, and any graduation discussion is a future effort. Whether it ever moves into the primary `prometheus` organization will require a separate community decision that establishes graduation gates, such as compliance and performance test suites.
 
 ## Protecting Single-Node Prometheus
 

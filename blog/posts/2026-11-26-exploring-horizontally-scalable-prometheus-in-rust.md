@@ -13,7 +13,7 @@ Let's get the most important expectation straight right at the top. **No, Promet
 
 Because headlines on the Internet love turning any Rust mention into "everything is changing tomorrow," several maintainers at the DevSummit asked us to communicate clearly from day one. So here is the full picture of why we made this decision, how we are protecting single-node Prometheus, and what it means for users and contributors across Prometheus, Thanos, Cortex, and beyond.
 
-## Why now, and why under Prometheus?
+## Why Now, and Why Under Prometheus?
 
 Historically, Prometheus maintainers consistently said "no" to clustering and distributed storage inside the Prometheus project. That resistance made complete sense. Single-node Prometheus succeeded because it is **an autonomous binary with local TSDB and zero external storage dependencies. You can trust it to fire alerts when everything else is broken.**
 
@@ -35,7 +35,7 @@ Building in Rust is not a "rewrite it in Rust" trend chase. The real draw is the
 
 With this much excitement and activity in Observability and Database communities we had a choice to make. Either watch everyone build closed forks or invent another competing open-source organization, or pool our efforts under one Apache-2.0 licensed roof, backed by Prometheus's [refreshed governance](https://prometheus.io/governance/) with a community elected vendor neutral Steering Committee and strong ties to the CNCF.
 
-## The architecture: modular crates first, two modes on top
+## The Architecture: Modular Crates First, Two Modes on Top
 
 A key point from reviews on [PR #116](https://github.com/prometheus/proposals/pull/116) is that Distributed Prometheus.rs is not only about horizontal scale. The core idea is building **small, standalone, separately published Rust crates** with strict boundaries, then composing them into both a single-node binary and opt-in distributed components.
 
@@ -48,7 +48,7 @@ There are two practical reasons we are focusing on reusable crates first:
 
 Just as importantly, **single-node Prometheus will not be a special case** where it runs a dozen distributed microservices in one process. The monolith will compose dedicated single-node components on top of the same core crates, with zero external coordination services required.
 
-## Why incubate in `prometheus-community/prometheus.rs`?
+## Why Incubate in `prometheus-community/prometheus.rs`?
 
 One of the most thoughtful debates on PR #116 and at the DevSummit was where the repository should live: directly in `prometheus/prometheus.rs`, or in the secondary `prometheus-community` organization.
 
@@ -58,7 +58,7 @@ We reached consensus to incubate in **`prometheus-community/prometheus.rs`** ins
 
 **At this point, there is no graduation plan.** `prometheus-community/prometheus.rs` is an experiment for now, and any graduation discussion is a future effort. Whether it ever moves into the primary `prometheus` organization will require a separate community decision that establishes graduation gates, such as compliance and performance test suites.
 
-## Protecting single-node Prometheus
+## Protecting Single-Node Prometheus
 
 Let's be explicit: **whenever the interests of single-node Prometheus and Distributed Prometheus.rs conflict, single-node Prometheus comes first.**
 
@@ -72,7 +72,7 @@ Instead of relying on goodwill alone, PROM-116 puts five concrete guardrails in 
 
 To prevent long-term maintenance decay, distributed components also cannot move from `[EXPERIMENTAL]` to stable without active maintainers from at least two independent employers, and they face annual health reviews with an explicit demotion or archival path if maintainership stalls.
 
-## What this means for users today
+## What This Means for Users Today
 
 If you run Prometheus, Thanos, Cortex, or Mimir in production today, here is the practical takeaway:
 
@@ -82,7 +82,7 @@ If you run Prometheus, Thanos, Cortex, or Mimir in production today, here is the
 * **`prometheus/compliance` is the contract.** Before leaving `[EXPERIMENTAL]`, components must pass performance benchmarks and shared conformance and interoperability suites for PromQL, OpenMetrics, Remote Write, OTLP ingestion, and HTTP APIs. The SIG will also track missing stable features openly in a compatibility gap list.
 * **Thanos and Cortex remain independent CNCF projects.** A Prometheus proposal cannot bind Thanos or Cortex. Their future belongs solely to their maintainers, and their communities are welcome to collaborate under Prometheus and adopt Rust crates incrementally. Similarly, PROM-116 makes no assumptions or promises about Grafana Mimir, while welcoming interested contributors.
 
-## Who is working on this, and how to get involved
+## Who Is Working on This, and How to Get Involved
 
 This is not a solo experiment. A diverse group of maintainers and contributors across companies is already building the first crates:
 

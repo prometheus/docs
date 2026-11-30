@@ -9,6 +9,8 @@ At the [November 2026 Prometheus DevSummit](https://docs.google.com/document/d/1
 
 Let's get the most important expectation straight right at the top. **No, Prometheus is not being rewritten in Rust next month, and Go `prometheus/prometheus` is not going anywhere.** What we agreed on is something more deliberate and, honestly, much more exciting: opening space under Prometheus governance for **Distributed Prometheus.rs**, an experiment in Rust and columnar storage with horizontally scalable scope, incubated in our secondary GitHub organization at `prometheus-community/prometheus.rs`.
 
+[![PROM-116 governance, repository, and deployment architecture overview](/assets/blog/2026-11-26/architecture-overview.png)](/assets/blog/2026-11-26/architecture-overview.png)
+
 <!-- more -->
 
 Because headlines on the Internet love turning any Rust mention into "everything is changing tomorrow," several maintainers at the DevSummit asked us to communicate clearly from day one. So here is the full picture of why we made this decision, how we are protecting single-node Prometheus, and what it means for users and contributors across Prometheus, Thanos, Cortex, and beyond.
@@ -38,8 +40,6 @@ With this much excitement and activity in Observability and Database communities
 ## The Architecture: Modular Crates First, Two Modes on Top
 
 A key point from reviews on [PR #116](https://github.com/prometheus/proposals/pull/116) is that Distributed Prometheus.rs is not only about horizontal scale. The core idea is building **small, standalone, separately published Rust crates** with strict boundaries, then composing them into both a single-node binary and opt-in distributed components.
-
-[![PROM-116 governance, repository, and deployment architecture overview](/assets/blog/2026-11-26/architecture-overview.png)](/assets/blog/2026-11-26/architecture-overview.png)
 
 There are two practical reasons we are focusing on reusable crates first:
 

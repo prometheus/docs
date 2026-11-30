@@ -35,23 +35,26 @@ Last but not least early open-source prototypes across the [Prometheus.rs SIG](h
 
 Building in Rust is not a "rewrite it in Rust" trend chase. The real draw is the database and data-engineering ecosystem growing around Apache Arrow, Apache DataFusion, Parquet, and Vortex. For a decade, Go Prometheus had to build and maintain its own custom storage, compression, and query engine largely in isolation. Adopting shared Rust columnar libraries lets Prometheus absorb those database-engineering lessons and join a much wider open-source community, sharing code and fixes well beyond observability.
 
+On top of that, writing in Rust used to be hard and slow. Developer velocity and ecosystem (lack of) expertise was the main blocker. Fortunately in 2026, LLMs coding tools obliterated that argument (: Rust is, arguably, one of the best languages to generate (and carefully review and test later) because of ridiculous amount of compile check and low level control.
+
 With this much excitement and activity in Observability and Database communities we had a choice to make. Either watch everyone build closed forks or invent another competing open-source organization, or pool our efforts under one Apache-2.0 licensed roof, backed by Prometheus's [refreshed governance](https://prometheus.io/governance/) with a community elected vendor neutral Steering Committee and strong ties to the CNCF.
 
 ## The Architecture: Modular Crates First, Two Modes on Top
 
 A key point from reviews on [PR #116](https://github.com/prometheus/proposals/pull/116) is that Distributed Prometheus.rs is not only about horizontal scale. The core idea is building **small, standalone, separately published Rust crates** with strict boundaries, then composing them into both a single-node binary and opt-in distributed components.
 
-There are two practical reasons we are focusing on reusable crates first:
+There are three practical reasons we are focusing on reusable crates first:
 
 1. **Incremental adoption without a big-bang rewrite.** Even if a team never switches its entire monitoring stack, it can adopt a single crate (such as a Rust scraper, PromQL engine, or columnar compactor) and contribute bug fixes or tests upstream. That aligns cloud vendor incentives with upstream open source instead of pushing teams into private forks.
 2. **Smaller units are easier to review and maintain.** Whether code is written by humans or assisted by coding agents, small libraries with strict interfaces and strong conformance tests are much easier to reason about than tangled monoliths or huge microservice stacks.
+3. **OSS is typically moving slow.** Let's be honest -- in AI era no one wants to wait for key changes upstream, so we want to make it easier for companies to fork things and use foundational pieces only if they want to move faster.`
 
 Just as importantly, **single-node Prometheus will not be a special case** where it runs a dozen distributed microservices in one process. The monolith will compose dedicated single-node components on top of the same core crates, with zero external coordination services required.
 
 
 ## Protecting Single-Node Prometheus
 
-Let's be explicit: **whenever the interests of single-node Prometheus and Distributed Prometheus.rs conflict, single-node Prometheus comes first.**
+We want to be explicit: **whenever the interests of single-node Prometheus and Distributed Prometheus.rs conflict, single-node Prometheus comes first.**
 
 Instead of relying on goodwill alone, PROM-116 puts five concrete guardrails in place from day one:
 

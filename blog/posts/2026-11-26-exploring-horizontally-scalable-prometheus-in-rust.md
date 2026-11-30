@@ -54,7 +54,9 @@ One of the most thoughtful debates on PR #116 and at the DevSummit was where the
 
 Personally, I initially argued for `prometheus/prometheus.rs` so we could rally everyone in one spot. But other maintainers raised a sharp point about the [second-system effect](https://en.wikipedia.org/wiki/Second-system_effect) (think Perl 6 or Python 3) and user trust. People rely on Prometheus to wake them up when production breaks. Even if a repo carries an `[EXPERIMENTAL]` label, hosting it under the primary `prometheus` GitHub organization potentially creates unrealistic expectations that everything is about to switch over or is already production-hardened.
 
-We reached consensus to incubate in **`prometheus-community/prometheus.rs`** instead. That gives us the best of both worlds: one shared Apache-2.0 monorepo under Prometheus governance and the Prometheus.rs SIG, with honest expectations while we establish and verify new architectures and components. If this experiment ever moves into the primary `prometheus` organization is a future discussion which will include establishing graduation gates.
+We reached consensus to incubate in **`prometheus-community/prometheus.rs`** instead. That gives us the best of both worlds: one shared Apache-2.0 monorepo under Prometheus governance and the Prometheus.rs SIG, with honest expectations while we establish and verify new architectures and components.
+
+**At this point, there is no graduation plan.** `prometheus-community/prometheus.rs` is an experiment for now, and any graduation discussion is a future effort. Whether it ever moves into the primary `prometheus` organization will require a separate community decision that establishes graduation gates, such as compliance and performance test suites.
 
 ## Protecting single-node Prometheus
 
@@ -68,15 +70,16 @@ Instead of relying on goodwill alone, PROM-116 puts five concrete guardrails in 
 * **Separate maintainership.** Monolith core and distributed components have distinct maintainer rosters or `CODEOWNERS` areas, with monolith maintainers holding approval authority over default behavior and shared crate interfaces.
 * **Interface contracts and rolling upgrade tests.** Components must carry API contract and regression tests across their boundaries, and distributed roles must ship with a documented and tested rolling upgrade order.
 
-To prevent long-term maintenance decay, distributed components also cannot graduate from `[EXPERIMENTAL]` to stable without active maintainers from at least two independent employers, and they face annual health reviews with an explicit demotion or archival path if maintainership stalls.
+To prevent long-term maintenance decay, distributed components also cannot move from `[EXPERIMENTAL]` to stable without active maintainers from at least two independent employers, and they face annual health reviews with an explicit demotion or archival path if maintainership stalls.
 
 ## What this means for users today
 
 If you run Prometheus, Thanos, Cortex, or Mimir in production today, here is the practical takeaway:
 
 * **Go `prometheus/prometheus` keeps running as usual.** Its scope does not change, it will not take on clustering, and new features (like native metadata, delta temporality, and composite sample storage) continue landing there first. Experimental Go features behind feature flags do not require an immediate Rust port.
+* **No graduation plan.** `prometheus-community/prometheus.rs` is an experiment for now. Any decision on whether or how it graduates into the primary `prometheus` organization is a future effort.
 * **No deprecation timeline for Go Prometheus.** Whether, when, or how Go Prometheus might ever be deprecated is a decision that is completely out of scope for PROM-116 and belongs solely to `prometheus/prometheus` maintainers.
-* **`prometheus/compliance` is the contract.** Passing shared conformance and interoperability suites for PromQL, OpenMetrics, Remote Write, OTLP ingestion, and HTTP APIs is a mandatory gate, alongside an openly tracked compatibility gap list for stable features.
+* **`prometheus/compliance` is the contract.** Before leaving `[EXPERIMENTAL]`, components must pass performance benchmarks and shared conformance and interoperability suites for PromQL, OpenMetrics, Remote Write, OTLP ingestion, and HTTP APIs. The SIG will also track missing stable features openly in a compatibility gap list.
 * **Thanos and Cortex remain independent CNCF projects.** A Prometheus proposal cannot bind Thanos or Cortex. Their future belongs solely to their maintainers, and their communities are welcome to collaborate under Prometheus and adopt Rust crates incrementally. Similarly, PROM-116 makes no assumptions or promises about Grafana Mimir, while welcoming interested contributors.
 
 ## Who is working on this, and how to get involved

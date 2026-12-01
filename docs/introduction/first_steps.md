@@ -28,7 +28,7 @@ shasum -a 256 prometheus-*.tar.gz
 On Windows, run `Get-FileHash prometheus-*.zip -Algorithm SHA256` in PowerShell.
 If the checksums don't match, delete the file and download it again.
 
-Then extract the archive and change into the extracted directory:
+On Linux or macOS, extract the archive and change into the extracted directory:
 
 ```language-bash
 tar xvfz prometheus-*.tar.gz
@@ -49,6 +49,16 @@ usage: prometheus [<flags>]
 The Prometheus monitoring server
 
 . . .
+```
+
+On Windows, extract the ZIP in PowerShell using its exact filename. For example,
+replace the filename below with the one you downloaded:
+
+```language-powershell
+$archive = 'prometheus-3.16.0.windows-amd64.zip'
+Expand-Archive -LiteralPath $archive -DestinationPath .
+Set-Location -LiteralPath ([System.IO.Path]::GetFileNameWithoutExtension($archive))
+.\prometheus.exe --help
 ```
 
 NOTE: On macOS, binaries downloaded with a web browser are quarantined. Because the Prometheus binaries aren't notarized by Apple, macOS blocks `prometheus` the first time you run it, and the shell reports that the process was killed (for example, `zsh: killed`). After verifying the checksum, either click **Allow Anyway** next to "prometheus" in **System Settings > Privacy & Security** and run the command again, or run `xattr -dr com.apple.quarantine .` inside the extracted directory. Downloads made with `curl` or `wget` aren't quarantined.
@@ -96,6 +106,8 @@ To start Prometheus with our newly created configuration file, change to the dir
 ```language-bash
 ./prometheus --config.file=prometheus.yml
 ```
+
+On Windows, run `.\prometheus.exe --config.file=prometheus.yml` in PowerShell.
 
 Prometheus should start up. You should also be able to browse to a status page about itself at http://localhost:9090. Give it about 30 seconds to collect data about itself from its own HTTP metrics endpoint.
 

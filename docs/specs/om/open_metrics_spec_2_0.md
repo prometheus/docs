@@ -31,7 +31,7 @@ author:
 
 - Version: 2.0.0-rc2
 - Status: Experimental
-- Date: November 2026
+- Date: December 2026
 - Authors: Arthur Silva Sens, Bartłomiej Płotka, David Ashpole, György Krajcsovits, Owen Williams, Richard Hartmann
 - Emeritus: Ben Kochie, Brian Brazil, Rob Skillington
 

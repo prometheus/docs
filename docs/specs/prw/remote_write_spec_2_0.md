@@ -103,7 +103,7 @@ Senders MUST NOT use `gzip` or `zstd` with `prometheus.WriteRequest`, which rema
 
 Senders and Receivers MUST support `snappy`. Receivers SHOULD support `gzip` and `zstd`. Senders MAY use `gzip` or `zstd`, and SHOULD use `snappy` unless configured otherwise or the Receiver advertised the encoding with `Accept-Encoding`.
 
-Receivers advertise supported `Content-Encoding` values with the [`Accept-Encoding`](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-encoding) response header. Receivers MAY send it on 2xx responses. On a [415 HTTP Unsupported Media Type](https://www.rfc-editor.org/rfc/rfc9110.html#name-415-unsupported-media-type) they SHOULD send it when an unsupported `Content-Encoding` is the cause, and MUST NOT send it otherwise. A Sender that gets an HTTP 415 for a request sent with `gzip` or `zstd` MUST retry it with `snappy` (or another encoding listed in the 415's `Accept-Encoding`), unless the 415 carries `Accept` and no `Accept-Encoding`.
+Receivers advertise supported `Content-Encoding` values with the [`Accept-Encoding`](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-encoding) response header. Receivers MAY send it on 2xx responses. On a [415 HTTP Unsupported Media Type](https://www.rfc-editor.org/rfc/rfc9110.html#name-415-unsupported-media-type) they SHOULD send it when an unsupported `Content-Encoding` is a cause, and MUST NOT send it otherwise. A Sender that gets an HTTP 415 for a request sent with `gzip` or `zstd` MUST retry it with `snappy` (or another allowed encoding accepted by the 415's `Accept-Encoding` that has not yet been tried for that request), unless the 415 carries `Accept` and no `Accept-Encoding`.
 
 #### Content-Type
 
@@ -202,7 +202,7 @@ Senders SHOULD use Remote-Write to send samples for multiple series in a single 
 
 #### Unsupported Request Content
 
-Receivers MUST return [415 HTTP Unsupported Media Type](https://www.rfc-editor.org/rfc/rfc9110.html#name-415-unsupported-media-type) status code if they don't support a given content type or encoding provided by Senders. If the 415 is due to an unsupported `Content-Type`, Receivers SHOULD include the [`Accept`](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept) response header listing supported `Content-Type` values, including supported `;proto=` and `;mode=` parameters, so Senders can determine what the Receiver supports without guessing. For an unsupported `Content-Encoding`, see [Content-Encoding](#content-encoding).
+Receivers MUST return [415 HTTP Unsupported Media Type](https://www.rfc-editor.org/rfc/rfc9110.html#name-415-unsupported-media-type) status code if they don't support a given content type or encoding provided by Senders. If an unsupported `Content-Type` is a cause of the 415, Receivers SHOULD include the [`Accept`](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept) response header listing supported `Content-Type` values, including supported `;proto=` and `;mode=` parameters, so Senders can determine what the Receiver supports without guessing, and MUST NOT send it otherwise. For an unsupported `Content-Encoding`, see [Content-Encoding](#content-encoding).
 
 Senders SHOULD expect [400 HTTP Bad Request](https://www.rfc-editor.org/rfc/rfc9110.html#name-400-bad-request) for the above reasons from 1.x Receivers, for backwards compatibility.
 

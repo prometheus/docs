@@ -866,12 +866,12 @@ An example of an "entity" label on the Metric:
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",foo="a"} 1.0
-foo{entity="controller",foo="bb"} 0.0
-foo{entity="controller",foo="ccc"} 0.0
-foo{entity="replica",foo="a"} 1.0
-foo{entity="replica",foo="bb"} 0.0
-foo{entity="replica",foo="ccc"} 1.0
+foo{entity="controller",foo="a"} 1
+foo{entity="controller",foo="bb"} 0
+foo{entity="controller",foo="ccc"} 0
+foo{entity="replica",foo="a"} 1
+foo{entity="replica",foo="bb"} 0
+foo{entity="replica",foo="ccc"} 1
 ```
 
 StateSet MetricGroups MUST NOT be interleaved.
@@ -880,33 +880,33 @@ A correct example where there are multiple MetricGroups within a MetricFamily, a
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",foo="a"} 1.0 1000000000.000
-foo{entity="controller",foo="a"} 0.0 1000000001.000
-foo{entity="controller",foo="bb"} 0.0 1000000000.000
-foo{entity="controller",foo="bb"} 1.0 1000000001.000
-foo{entity="controller",foo="ccc"} 0.0 1000000000.000
-foo{entity="controller",foo="ccc"} 0.0 1000000001.000
-foo{entity="replica",foo="a"} 1.0 1000000000.000
-foo{entity="replica",foo="a"} 1.0 1000000001.000
-foo{entity="replica",foo="bb"} 0.0 1000000000.000
-foo{entity="replica",foo="bb"} 1.0 1000000001.000
-foo{entity="replica",foo="ccc"} 0.0 1000000000.000
-foo{entity="replica",foo="ccc"} 0.0 1000000001.000
+foo{entity="controller",foo="a"} 1 1000000000.000
+foo{entity="controller",foo="a"} 0 1000000001.000
+foo{entity="controller",foo="bb"} 0 1000000000.000
+foo{entity="controller",foo="bb"} 1 1000000001.000
+foo{entity="controller",foo="ccc"} 0 1000000000.000
+foo{entity="controller",foo="ccc"} 0 1000000001.000
+foo{entity="replica",foo="a"} 1 1000000000.000
+foo{entity="replica",foo="a"} 1 1000000001.000
+foo{entity="replica",foo="bb"} 0 1000000000.000
+foo{entity="replica",foo="bb"} 1 1000000001.000
+foo{entity="replica",foo="ccc"} 0 1000000000.000
+foo{entity="replica",foo="ccc"} 0 1000000001.000
 ```
 
 An incorrect example where MetricGroups are interleaved:
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",env="dev",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="bb"} 0.0
-foo{entity="controller",env="dev",foo="ccc"} 0.0
-foo{entity="replica",env="dev",foo="a"} 1.0
-foo{entity="replica",env="dev",foo="bb"} 0.0
-foo{entity="replica",env="dev",foo="ccc"} 1.0
-foo{entity="controller",env="prod",foo="a"} 1.0
-foo{entity="controller",env="prod",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="ccc"} 0.0
+foo{entity="controller",env="dev",foo="a"} 1
+foo{entity="controller",env="dev",foo="bb"} 0
+foo{entity="controller",env="dev",foo="ccc"} 0
+foo{entity="replica",env="dev",foo="a"} 1
+foo{entity="replica",env="dev",foo="bb"} 0
+foo{entity="replica",env="dev",foo="ccc"} 1
+foo{entity="controller",env="prod",foo="a"} 1
+foo{entity="controller",env="prod",foo="bb"} 0
+foo{entity="controller",env="prod",foo="ccc"} 0
 ```
 
 An incorrect example where Metrics are interleaved:
@@ -915,12 +915,12 @@ An incorrect example where Metrics are interleaved:
 # TYPE foo_seconds summary
 # UNIT foo_seconds seconds
 # TYPE foo stateset
-foo{entity="controller",env="dev",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="ccc"} 0.0
-foo{entity="controller",env="prod",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="ccc"} 0.0
+foo{entity="controller",env="dev",foo="a"} 1
+foo{entity="controller",env="dev",foo="bb"} 0
+foo{entity="controller",env="prod",foo="a"} 1
+foo{entity="controller",env="dev",foo="ccc"} 0
+foo{entity="controller",env="prod",foo="bb"} 0
+foo{entity="controller",env="prod",foo="ccc"} 0
 ```
 
 #### Info
@@ -938,8 +938,8 @@ An example of a Metric with label "entity" and one Sample value with “name” 
 
 ```openmetrics-add-eof
 # TYPE foo_info info
-foo_info{entity="controller",name="pretty name",version="8.2.7"} 1.0
-foo_info{entity="replica",name="prettier name",version="8.1.9"} 1.0
+foo_info{entity="controller",name="pretty name",version="8.2.7"} 1
+foo_info{entity="replica",name="prettier name",version="8.1.9"} 1
 ```
 
 Metric labels and Sample value labels MAY be in any order.
@@ -1357,29 +1357,29 @@ All of this is to say that, in general, Sample timestamps should not be exposed,
 
 #### Tracking When Metrics Last Changed
 
-Presume you had a counter my_counter which was initialized, and then later incremented by 1 at time 123. This would be a correct way to expose it in the text format:
+Presume you had a counter my_counter_total which was initialized, and then later incremented by 1 at time 123. This would be a correct way to expose it in the text format:
 
 ```
-# HELP my_counter Good increment example
-# TYPE my_counter counter
+# HELP my_counter_total Good increment example
+# TYPE my_counter_total counter
 my_counter_total 1
 ```
 
 As per the parent section, ingestors should be free to attach their own timestamps, so this would be incorrect:
 
 ```
-# HELP my_counter Bad increment example
-# TYPE my_counter counter
+# HELP my_counter_total Bad increment example
+# TYPE my_counter_total counter
 my_counter_total 1 123
 ```
 
 In case the specific time of the last change of a counter matters, this would be the correct way:
 
 ```
-# HELP my_counter Good increment example
-# TYPE my_counter counter
+# HELP my_counter_total Good increment example
+# TYPE my_counter_total counter
 my_counter_total 1
-# HELP my_counter_last_increment_timestamp_seconds When my_counter was last incremented
+# HELP my_counter_last_increment_timestamp_seconds When my_counter_total was last incremented
 # TYPE my_counter_last_increment_timestamp_seconds gauge
 # UNIT my_counter_last_increment_timestamp_seconds seconds
 my_counter_last_increment_timestamp_seconds 123

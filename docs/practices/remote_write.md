@@ -9,6 +9,11 @@ different requirements and would like to optimize their remote settings.
 This page describes the tuning parameters available via the [remote write
 configuration.](/docs/prometheus/latest/configuration/configuration/#remote_write)
 
+If you are looking for the endpoint exposed by Prometheus itself, see the
+[remote write receiver documentation](/docs/prometheus/latest/querying/api/#remote-write-receiver).
+When enabled with `--web.enable-remote-write-receiver`, it accepts remote write
+requests at `/api/v1/write`.
+
 ## Remote write characteristics
 
 Each remote write destination starts a queue which reads from the write-ahead

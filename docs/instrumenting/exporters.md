@@ -166,6 +166,7 @@ wide variety of JVM-based applications, for example [Kafka](http://kafka.apache.
    * [IO River exporter](https://github.com/ioriver/ioriver-exporter)
    * [OpenWeatherMap exporter](https://github.com/RichiH/openweathermap_exporter)
    * [Pagespeed exporter](https://github.com/foomo/pagespeed_exporter)
+   * [Paymos exporter](https://github.com/Paymos-labs/prometheus-exporter)
    * [Rancher exporter](https://github.com/infinityworks/prometheus-rancher-exporter)
    * [Tankerkönig API Exporter](https://github.com/lukasmalkmus/tankerkoenig_exporter)
 

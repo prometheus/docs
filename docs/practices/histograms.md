@@ -463,7 +463,7 @@ your SLO, the estimated 95th quantile looks much worse.
 A summary would have had no problem calculating the correct percentile value
 very accurately in both cases, at least if it uses an appropriate algorithm
 (like the [one used by the Go instrumentation
-library](http://dimacs.rutgers.edu/~graham/pubs/slides/bquant-long.pdf) – this
+library](https://web.archive.org/web/20240422022325/http://dimacs.rutgers.edu/~graham/pubs/slides/bquant-long.pdf) – this
 algorithm will yield very accurate results for narrow distributions as in our
 example). Unfortunately, you cannot use a summary if you need to aggregate the
 observations from a number of instances.

@@ -29,9 +29,9 @@ author:
       organization: Grafana Labs
 ---
 
-- Version: 2.0.0-rc1
+- Version: 2.0.0-rc2
 - Status: Experimental
-- Date: October 2026
+- Date: December 2026
 - Authors: Arthur Silva Sens, Bartłomiej Płotka, David Ashpole, György Krajcsovits, Owen Williams, Richard Hartmann
 - Emeritus: Ben Kochie, Brian Brazil, Rob Skillington
 
@@ -255,7 +255,7 @@ Histograms measure distributions of discrete events. Common examples are the lat
 
 A Histogram Sample MUST contain Count and Sum.
 
-The Count value MUST be equal to the number of measurements taken by the Histogram. The Count is a counter semantically. The Count SHOULD be an integer. The Count MUST NOT be negative. The Count SHOULD NOT be +Inf, NaN.
+The Count value MUST be equal to the number of measurements taken by the Histogram. The Count is a counter semantically. The Count SHOULD be an integer. The Count MUST NOT be negative or NaN. The Count SHOULD NOT be +Inf.
 
 Float Count is allowed to make it possible to expose results of arithmetic operations on histograms, such as addition that may result in values beyond the range of integers.
 
@@ -263,7 +263,7 @@ The Sum value MUST be equal to the sum of all the measured event values. The Sum
 
 A Histogram MUST measure values that are not NaN in either [Classic Buckets](#classic-buckets) or [Native Buckets](#native-buckets) or both. Measuring NaN is different for Classic and Native Buckets, see in their respective sections.
 
-Every Bucket MUST have well-defined boundaries and a value. The bucket value is called the bucket count colloquially. Boundaries of a Bucket MUST NOT be NaN. Bucket values are counters semantically. Bucket values SHOULD be integers. Bucket values MUST NOT be negative. Bucket values SHOULD NOT be +Inf, NaN.
+Every Bucket MUST have well-defined boundaries and a value. The bucket value is called the bucket count colloquially. Boundaries of a Bucket MUST NOT be NaN. Bucket values are counters semantically. Bucket values SHOULD be integers. Bucket values MUST NOT be negative or NaN. Bucket values SHOULD NOT be +Inf.
 
 Float bucket values are allowed to make it possible to expose results of arithmetic operations on histograms, such as addition that may result in values beyond the range of integers.
 
@@ -291,7 +291,7 @@ Histogram Samples with Classic Buckets MUST have one Classic Bucket with a +Inf 
 
 Exposed Classic Bucket thresholds SHOULD stay constant over time and between targets whose metrics are intended to be aggregated. A change of thresholds may prevent the affected histograms to be part of the same operation (e.g. an aggregation of different metrics or a rate calculation over time).
 
-If the NaN value is allowed, it MUST be counted in the +Inf bucket, and MUST NOT be counted in any other bucket. The rationale is that NaN does not belong to any bucket mathematically, however instrumentation libraries traditionally put it into the +Inf bucket.
+If the NaN measurement value is allowed, it MUST be counted in the +Inf bucket, and MUST NOT be counted in any other bucket. The rationale is that NaN does not belong to any bucket mathematically, however instrumentation libraries traditionally put it into the +Inf bucket.
 
 ##### Native Buckets
 
@@ -329,9 +329,9 @@ The boundaries of the zero Native Bucket are `[-threshold, threshold]` inclusive
 
 If the Zero threshold is positive (threshold > 0), then any measured value that falls into the zero Native Bucket MUST be counted towards the zero Native Bucket and MUST NOT be counted in any other native bucket. The Zero threshold SHOULD be equal to a lower limit of an arbitrary Native Bucket.
 
-If the NaN value is not allowed, then the Count value MUST be equal to the sum of the negative, positive and zero Native Buckets.
+If the NaN measurement value is not allowed, then the Count value MUST be equal to the sum of the negative, positive and zero Native Buckets.
 
-If the NaN value is allowed, it MUST NOT be counted in any Native Bucket, and MUST be counted towards the Count. The difference between the Count and the sum of the negative, positive and zero Native Buckets MUST BE the number of NaN observations. The rationale is that NaN does not belong to any bucket mathematically.
+If the NaN measurement value is allowed, it MUST NOT be counted in any Native Bucket, and MUST be counted towards the Count. The difference between the Count and the sum of the negative, positive and zero Native Buckets MUST be the number of NaN observations. The rationale is that NaN does not belong to any bucket mathematically.
 
 #### GaugeHistogram
 
@@ -339,7 +339,7 @@ GaugeHistograms measure current distributions. Common examples are how long item
 
 A GaugeHistogram Sample MUST contain Gcount, Gsum values.
 
-The Gcount value MUST be equal to the number of measurements currently in the GaugeHistogram. The Gcount is a gauge semantically. The Gcount SHOULD be an integer. The Gcount MUST NOT be negative. The Gcount SHOULD NOT be +Inf, NaN.
+The Gcount value MUST be equal to the number of measurements currently in the GaugeHistogram. The Gcount is a gauge semantically. The Gcount SHOULD be an integer. The Gcount MUST NOT be negative or NaN. The Gcount SHOULD NOT be +Inf.
 
 Float Gcount is allowed to make it possible to expose results of arithmetic operations on GaugeHistograms, such as the rate of change of a Histogram over time.
 
@@ -349,7 +349,7 @@ A GaugeHistogram MUST measure values that are not NaN in either [Classic Buckets
 
 If a GaugeHistogram stops measuring values in either Classic or Native Buckets and keeps measuring values in the other, it MUST clear and not expose the buckets it stopped measuring into. This avoids exposing different distribution from the two kind of buckets at the same time.
 
-Every Bucket MUST have well-defined boundaries and a value. Boundaries of a Bucket MUST NOT be NaN. Bucket values are gauges semantically. Bucket values SHOULD be integers. Bucket values MUST NOT be negative. Bucket values SHOULD NOT be +Inf, NaN.
+Every Bucket MUST have well-defined boundaries and a value. Boundaries of a Bucket MUST NOT be NaN. Bucket values are gauges semantically. Bucket values SHOULD be integers. Bucket values MUST NOT be negative or NaN. Bucket values SHOULD NOT be +Inf.
 
 Float bucket values are allowed to make it possible to expose results of arithmetic operations on GaugeHistograms, such as the rate of change of a Histogram over time.
 
@@ -866,12 +866,12 @@ An example of an "entity" label on the Metric:
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",foo="a"} 1.0
-foo{entity="controller",foo="bb"} 0.0
-foo{entity="controller",foo="ccc"} 0.0
-foo{entity="replica",foo="a"} 1.0
-foo{entity="replica",foo="bb"} 0.0
-foo{entity="replica",foo="ccc"} 1.0
+foo{entity="controller",foo="a"} 1
+foo{entity="controller",foo="bb"} 0
+foo{entity="controller",foo="ccc"} 0
+foo{entity="replica",foo="a"} 1
+foo{entity="replica",foo="bb"} 0
+foo{entity="replica",foo="ccc"} 1
 ```
 
 StateSet MetricGroups MUST NOT be interleaved.
@@ -880,33 +880,33 @@ A correct example where there are multiple MetricGroups within a MetricFamily, a
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",foo="a"} 1.0 1000000000.000
-foo{entity="controller",foo="a"} 0.0 1000000001.000
-foo{entity="controller",foo="bb"} 0.0 1000000000.000
-foo{entity="controller",foo="bb"} 1.0 1000000001.000
-foo{entity="controller",foo="ccc"} 0.0 1000000000.000
-foo{entity="controller",foo="ccc"} 0.0 1000000001.000
-foo{entity="replica",foo="a"} 1.0 1000000000.000
-foo{entity="replica",foo="a"} 1.0 1000000001.000
-foo{entity="replica",foo="bb"} 0.0 1000000000.000
-foo{entity="replica",foo="bb"} 1.0 1000000001.000
-foo{entity="replica",foo="ccc"} 0.0 1000000000.000
-foo{entity="replica",foo="ccc"} 0.0 1000000001.000
+foo{entity="controller",foo="a"} 1 1000000000.000
+foo{entity="controller",foo="a"} 0 1000000001.000
+foo{entity="controller",foo="bb"} 0 1000000000.000
+foo{entity="controller",foo="bb"} 1 1000000001.000
+foo{entity="controller",foo="ccc"} 0 1000000000.000
+foo{entity="controller",foo="ccc"} 0 1000000001.000
+foo{entity="replica",foo="a"} 1 1000000000.000
+foo{entity="replica",foo="a"} 1 1000000001.000
+foo{entity="replica",foo="bb"} 0 1000000000.000
+foo{entity="replica",foo="bb"} 1 1000000001.000
+foo{entity="replica",foo="ccc"} 0 1000000000.000
+foo{entity="replica",foo="ccc"} 0 1000000001.000
 ```
 
 An incorrect example where MetricGroups are interleaved:
 
 ```openmetrics-add-eof
 # TYPE foo stateset
-foo{entity="controller",env="dev",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="bb"} 0.0
-foo{entity="controller",env="dev",foo="ccc"} 0.0
-foo{entity="replica",env="dev",foo="a"} 1.0
-foo{entity="replica",env="dev",foo="bb"} 0.0
-foo{entity="replica",env="dev",foo="ccc"} 1.0
-foo{entity="controller",env="prod",foo="a"} 1.0
-foo{entity="controller",env="prod",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="ccc"} 0.0
+foo{entity="controller",env="dev",foo="a"} 1
+foo{entity="controller",env="dev",foo="bb"} 0
+foo{entity="controller",env="dev",foo="ccc"} 0
+foo{entity="replica",env="dev",foo="a"} 1
+foo{entity="replica",env="dev",foo="bb"} 0
+foo{entity="replica",env="dev",foo="ccc"} 1
+foo{entity="controller",env="prod",foo="a"} 1
+foo{entity="controller",env="prod",foo="bb"} 0
+foo{entity="controller",env="prod",foo="ccc"} 0
 ```
 
 An incorrect example where Metrics are interleaved:
@@ -915,12 +915,12 @@ An incorrect example where Metrics are interleaved:
 # TYPE foo_seconds summary
 # UNIT foo_seconds seconds
 # TYPE foo stateset
-foo{entity="controller",env="dev",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="a"} 1.0
-foo{entity="controller",env="dev",foo="ccc"} 0.0
-foo{entity="controller",env="prod",foo="bb"} 0.0
-foo{entity="controller",env="prod",foo="ccc"} 0.0
+foo{entity="controller",env="dev",foo="a"} 1
+foo{entity="controller",env="dev",foo="bb"} 0
+foo{entity="controller",env="prod",foo="a"} 1
+foo{entity="controller",env="dev",foo="ccc"} 0
+foo{entity="controller",env="prod",foo="bb"} 0
+foo{entity="controller",env="prod",foo="ccc"} 0
 ```
 
 #### Info
@@ -938,8 +938,8 @@ An example of a Metric with label "entity" and one Sample value with “name” 
 
 ```openmetrics-add-eof
 # TYPE foo_info info
-foo_info{entity="controller",name="pretty name",version="8.2.7"} 1.0
-foo_info{entity="replica",name="prettier name",version="8.1.9"} 1.0
+foo_info{entity="controller",name="pretty name",version="8.2.7"} 1
+foo_info{entity="replica",name="prettier name",version="8.1.9"} 1
 ```
 
 Metric labels and Sample value labels MAY be in any order.
@@ -1357,29 +1357,29 @@ All of this is to say that, in general, Sample timestamps should not be exposed,
 
 #### Tracking When Metrics Last Changed
 
-Presume you had a counter my_counter which was initialized, and then later incremented by 1 at time 123. This would be a correct way to expose it in the text format:
+Presume you had a counter my_counter_total which was initialized, and then later incremented by 1 at time 123. This would be a correct way to expose it in the text format:
 
 ```
-# HELP my_counter Good increment example
-# TYPE my_counter counter
+# HELP my_counter_total Good increment example
+# TYPE my_counter_total counter
 my_counter_total 1
 ```
 
 As per the parent section, ingestors should be free to attach their own timestamps, so this would be incorrect:
 
 ```
-# HELP my_counter Bad increment example
-# TYPE my_counter counter
+# HELP my_counter_total Bad increment example
+# TYPE my_counter_total counter
 my_counter_total 1 123
 ```
 
 In case the specific time of the last change of a counter matters, this would be the correct way:
 
 ```
-# HELP my_counter Good increment example
-# TYPE my_counter counter
+# HELP my_counter_total Good increment example
+# TYPE my_counter_total counter
 my_counter_total 1
-# HELP my_counter_last_increment_timestamp_seconds When my_counter was last incremented
+# HELP my_counter_last_increment_timestamp_seconds When my_counter_total was last incremented
 # TYPE my_counter_last_increment_timestamp_seconds gauge
 # UNIT my_counter_last_increment_timestamp_seconds seconds
 my_counter_last_increment_timestamp_seconds 123

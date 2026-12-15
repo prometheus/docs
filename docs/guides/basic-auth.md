@@ -69,6 +69,11 @@ web.yml SUCCESS
 
 You can add multiple users to the file.
 
+Note that basic authentication applies to all HTTP endpoints of
+the Prometheus server, including requests from localhost. The web
+configuration does not provide a way to disable authentication for
+specific endpoints or source addresses.
+
 ## Launching Prometheus
 
 You can launch prometheus with the web configuration file as follows:

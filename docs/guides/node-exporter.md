@@ -94,7 +94,7 @@ tar xvf prometheus-*.*-amd64.tar.gz
 cd prometheus-*.*
 ```
 
-Once Prometheus is installed you can start it up, using the `--config.file` flag to point to the Prometheus configuration that you created [above](#config):
+Once Prometheus is installed you can start it up, using the `--config.file` flag to point to the Prometheus configuration that you created [above](#configuring-your-prometheus-instances):
 
 ```bash
 ./prometheus --config.file=./prometheus.yml

@@ -2457,7 +2457,7 @@ histograms will simply ignore the newly added fields. Nevertheless, Prometheus
 has to be configured to send native histograms via remote-write (by setting the
 `send_native_histograms` remote-write config setting to true).
 
-In [remote-write v2](https://prometheus.io/docs/specs/remote_write_spec_2_0/),
+In [remote-write v2](https://prometheus.io/docs/specs/prw/remote_write_spec_2_0/),
 native histograms are a stable feature.
 
 It might appear tempting to convert classic histograms to NHCBs while sending

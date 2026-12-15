@@ -4,9 +4,9 @@ nav_title: "2.0"
 sort_rank: 2
 ---
 
-* Version: 2.0-rc.7
+* Version: 2.0-rc.8
 * Status: **Experimental**
-* Date: October 2026
+* Date: December 2026
 
 The Remote-Write specification, in general, is intended to document the standard for how Prometheus and Prometheus Remote-Write compatible senders send data to Prometheus or Prometheus Remote-Write compatible receivers.
 
@@ -470,6 +470,9 @@ Metadata MAY follow the official OpenMetrics guidelines for [Unit](https://githu
 
 ##### Help in `stateless` and `stateless-st` Modes
 
+<!---
+Added in 2.0-rc.8: Senders MAY omit unchanged help text in `stateless` and `stateless-st` modes, with a mandatory periodic resend.
+-->
 In [`stateless` and `stateless-st` modes](#modes), Senders MAY omit the help text of a series that is unchanged, by setting `Metadata.help_ref` to the empty string (`help_ref` not set, or set to `0`). A series is identified by its complete label set. Omitting help text is OPTIONAL; Senders that do not implement it, or have it disabled, send the full help text in every request.
 
 Senders that omit unchanged help text MUST:

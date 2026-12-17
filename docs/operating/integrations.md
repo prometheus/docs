@@ -44,6 +44,7 @@ is primarily intended for long term storage. It is recommended that you perform
 careful evaluation of any solution in this space to confirm it can handle your
 data volumes.
 
+  * [Anzaran](https://anzaran.com/docs/latest/remote-write.html): write
   * [AppOptics](https://github.com/solarwinds/prometheus2appoptics): write
   * [AWS Timestream](https://github.com/dpattmann/prometheus-timestream-adapter): read and write
   * [Azure Data Explorer](https://github.com/cosh/PrometheusToAdx): read and write

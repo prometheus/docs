@@ -4,9 +4,9 @@ nav_title: "2.0"
 sort_rank: 2
 ---
 
-* Version: 2.0-rc.7
+* Version: 2.0-rc.8
 * Status: **Experimental**
-* Date: October 2026
+* Date: December 2026
 
 The Remote-Write specification, in general, is intended to document the standard for how Prometheus and Prometheus Remote-Write compatible senders send data to Prometheus or Prometheus Remote-Write compatible receivers.
 
@@ -362,7 +362,8 @@ message Metadata {
   MetricType type = 1;
   // help_ref is a reference to the Request.symbols array representing help
   // text for the metric. Help is optional, reference should point to an empty string in
-  // such a case.
+  // such a case. An empty string means that the request does not carry the help text,
+  // see the Metadata section.
   uint32 help_ref = 3;
   // unit_ref is a reference to the Request.symbols array representing a unit
   // for the metric. Unit is optional, reference should point to an empty string in
@@ -405,7 +406,7 @@ Rationales: https://github.com/prometheus/proposals/blob/alexg/remote-write-20-p
 -->
 The `io.prometheus.write.v2.Request` Protobuf Message is designed to [intern all strings](https://en.wikipedia.org/wiki/String_interning) for the proven additional compression and memory efficiency gains on top of the standard compressions.
 
-The `symbols` table MUST be provided, and it MUST contain deduplicated strings used in series, exemplar labels, and metadata strings. The first element of the `symbols` table MUST be an empty string, which is used to represent empty or unspecified values such as when `Metadata.unit_ref` or `Metadata.help_ref` are not provided. References MUST point to the existing index in the `symbols` string array.
+The `symbols` table MUST be provided, and it MUST contain deduplicated strings used in series, exemplar labels, and metadata strings. The first element of the `symbols` table MUST be an empty string, which is used to represent empty or unspecified values such as when `Metadata.unit_ref` or `Metadata.help_ref` are not provided. References MUST point to the existing index in the `symbols` string array. For how Receivers interpret an empty `Metadata.help_ref`, see [Help Text](#help-text).
 
 #### Series Labels
 
@@ -466,6 +467,33 @@ Typically, Senders can detect when a time series will no longer be appended usin
 Metadata SHOULD follow the official Prometheus guidelines for [Type](https://prometheus.io/docs/instrumenting/writing_exporters/#types) and [Help](https://prometheus.io/docs/instrumenting/writing_exporters/#help-strings).
 
 Metadata MAY follow the official OpenMetrics guidelines for [Unit](https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#unit).
+
+##### Help Text
+
+<!---
+Added in 2.0-rc.8: Senders MAY omit unchanged help text when configured to, with a mandatory periodic resend. An empty `Metadata.help_ref` means that the request does not carry the help text, `""` means an empty help text.
+-->
+Receivers that use help text MUST interpret `Metadata.help_ref` in every [mode](#modes) as follows:
+
+* If `help_ref` resolves to the empty string (this includes `help_ref` not being set, as it then defaults to `0`), the request does not carry the help text of the series. Receivers that keep help text between requests, in memory or in a shared store, MUST keep the last help text received for the series, or treat the help text as empty if none was received, and MUST NOT clear or overwrite it. For example a stateless Receiver frontend writing to a shared store MUST NOT overwrite the stored help text with an empty one. Receivers that do not keep help text between requests MAY treat the help text as empty for this request.
+* If `help_ref` resolves to the two-character string `""` (two ASCII double quote characters), the help text is the empty string. Receivers that keep help text MUST replace any previous help text with the empty string.
+* Otherwise the resolved string is the help text. Receivers that keep help text MUST replace any previous help text with it.
+
+Senders SHOULD send `""` as the help text of a series whose help text is empty, so that Receivers that keep help text clear a previously sent help text. As a consequence, a help text that is literally `""` cannot be represented.
+
+###### Omitting Unchanged Help Text
+
+Senders MAY omit the help text of a series that has not changed since it was last sent, by setting `Metadata.help_ref` to the empty string. This saves bandwidth and Receiver processing, as help texts are typically long and rarely change. A series is identified by its complete label set. Omitting unchanged help text is independent of the [mode](#modes) and does not change the `Content-Type`.
+
+Omitting unchanged help text MUST be disabled by default and Senders that implement it MUST make it configurable, e.g. per Receiver. It SHOULD only be enabled for Receivers that keep help text as described above, because other Receivers see the help text only in the few requests that carry it.
+
+Senders that omit unchanged help text MUST:
+
+* Send the full help text of a series in the first request that carries the series, and in the first request after the help text changed. Whether the help text changed is evaluated on the help text as sent, i.e. after any rewriting by the Sender, such as the inferred type suffix in [`stateless` mode](#stateless-mode).
+* Send the full help text of a series again in the first request that carries the series after the resend interval has passed since the help text was last sent, even if the help text is unchanged. The resend interval MUST be configurable.
+* Send `""` as the full help text of a series whose help text is empty.
+
+The periodic resend lets Receivers recover a help text that they did not receive, e.g. after a restart, after a request was dropped, or because the requests of one Sender are spread across multiple Receiver replicas. Since help text is only sent together with the data of a series, the help text of a series can be absent for longer than the resend interval if the series is sent less often.
 
 #### Exemplars
 
@@ -561,4 +589,4 @@ Samples must be in-order _for a given series_. However, even if a Receiver does 
 **What are the differences between Remote-Write 2.0 and OpenTelemetry's OTLP protocol?**
 [OpenTelemetry OTLP](https://github.com/open-telemetry/opentelemetry-proto/blob/a05597bff803d3d9405fcdd1e1fb1f42bed4eb7a/docs/specification.md) is a protocol for transporting of telemetry data (such as metrics, logs, traces and profiles) between telemetry sources, intermediate nodes and telemetry backends. The recommended transport involves gRPC with protobuf, but HTTP with protobuf or JSON are also described. It was designed from scratch with the intent to support a variety of different observability signals, data types and extra information. For [metrics](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/metrics/v1/metrics.proto) that means additional non-identifying labels, flags, temporal aggregations types, resource or scoped metrics, schema URLs and more. OTLP also requires [the semantic convention](https://opentelemetry.io/docs/concepts/semantic-conventions/) to be used.
 
-Remote-Write was designed for simplicity, efficiency and organic growth. The first version was officially released in 2023, when already [dozens of battle-tested adopters in the CNCF ecosystem](./remote_write_spec.md#compatible-senders-and-receivers) had been using this protocol for years. Remote-Write 2.0 iterates on the previous protocol by adding a few new elements (metadata, exemplars, start timestamp and native histograms) and string interning. Remote-Write 2.0 is always stateless, focuses only on metrics and is opinionated; as such it is scoped down to elements that the Prometheus community considers enough to have a robust metric solution. The intention is to ensure the Remote-Write is a stable protocol that is cheaper and simpler to adopt and use than the alternatives in the observability ecosystem.
+Remote-Write was designed for simplicity, efficiency and organic growth. The first version was officially released in 2023, when already [dozens of battle-tested adopters in the CNCF ecosystem](./remote_write_spec.md#compatible-senders-and-receivers) had been using this protocol for years. Remote-Write 2.0 iterates on the previous protocol by adding a few new elements (metadata, exemplars, start timestamp and native histograms) and string interning. Remote-Write 2.0 is designed to be stateless, focuses only on metrics and is opinionated; as such it is scoped down to elements that the Prometheus community considers enough to have a robust metric solution. The intention is to ensure the Remote-Write is a stable protocol that is cheaper and simpler to adopt and use than the alternatives in the observability ecosystem.

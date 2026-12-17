@@ -25,6 +25,8 @@ the README.md and CONTRIBUTING.md files of each repository.
 
 If you’re working on your first contribution, please read this whole document. This section is aimed at experienced open source contributors.
 
+- Clearly state the real-world motivation and user impact of your change in the
+  PR description.
 - Test changes locally with `make test` and add tests for your change if possible.
 - To avoid lint failures in CI it's useful to run `make common-format` and 
   `make lint` and fix issues.
@@ -101,6 +103,13 @@ calendar](https://calendar.google.com/calendar/u/0/embed?src=prometheus.io_bdf9q
 The best feature or bug to work on is something that matters to you. Something 
 you are already a user or even expert on or something you want to become an 
 expert on.
+
+Before fixing an issue or filing a bug report, make sure the problem affects
+real Prometheus usage rather than a hypothetical edge case. Not every open
+issue on the issue tracker deserves to be fixed. State clearly why the change
+matters, who is affected, and how the issue shows up in practice. We follow the
+same principle described in [Go's guidance on bug reports and fixes in the LLM
+era](https://go.dev/blog/llm-era#:~:text=Bug%20reports%20and%20fixes%20must%20clearly%20state%20why%20they%20are%20important.%20What%E2%80%99s%20the%20impact%20radius%20of%20the%20bug%3F%20Is%20it%20affecting%20real%20people%20and%20projects%2C%20or%20is%20the%20impact%20hypothetical%3F%20Also%2C%20keep%20in%20mind%20that%20not%20every%20issue%20on%20the%20issue%20tracker%20deserves%20to%20be%20fixed).
 
 The Prometheus community tries to help with identifying good issues to work on 
 in two ways:

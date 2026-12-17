@@ -40,7 +40,7 @@
     "rehype-stringify": "^10.0.1",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
-    "semver": "^7.7.1",
+    "semver": "^7.8.6",
     "shiki": "^3.4.0"
   },
   "devDependencies": {

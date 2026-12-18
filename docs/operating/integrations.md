@@ -125,6 +125,7 @@ For notification mechanisms not natively supported by the Alertmanager, the
   * [SNMP traps](https://github.com/maxwo/snmp_notifier)
   * [Squadcast](https://support.squadcast.com/docs/prometheus)
   * [STOMP](https://github.com/thewillyhuman/alertmanager-stomp-forwarder)
+  * [TeamPager](https://www.teampager.io/alertmanager-phone-call): on-call schedules and escalations, pages by phone call
   * [Telegram bot](https://github.com/inCaller/prometheus_bot)
   * [xMatters](https://github.com/xmatters/xm-labs-prometheus)
   * [XMPP Bot](https://github.com/jelmer/prometheus-xmpp-alerts)

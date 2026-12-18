@@ -163,6 +163,11 @@ const commercialSupportProviders: ProviderCardProps[] = [
     url: "https://tasrieit.com/cloudnativeconsulting/",
   },
   {
+    name: "Todea",
+    logo: "/assets/commercial-support-logos/todea.svg",
+    url: "https://todea.co.kr/en/managed-platform",
+  },
+  {
     name: "xamira networks",
     logo: "/assets/commercial-support-logos/xamira_networks.png",
     url: "https://www.xamira.de/en/technologies/monitoring/",

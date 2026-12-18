@@ -112,7 +112,7 @@ InfluxDB uses a variant of a [log-structured merge tree for storage with a write
 sharded by time. This is more suitable for event logging, while Prometheus's
 block-based local TSDB is optimized for monitoring time series.
 
-[Logs and Metrics and Graphs, Oh My!](https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
+[Logs and Metrics and Graphs, Oh My!](https://web.archive.org/web/20240109144838/https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
 describes the differences between event logging and metrics recording.
 
 ### Architecture
@@ -230,7 +230,7 @@ There is no notion of labels or a query language.
 ### Storage
 
 Nagios has no storage per-se, beyond the current check state.
-There are plugins which can store data such as [for visualisation](https://docs.pnp4nagios.org/).
+There are plugins which can store data such as [for visualisation](https://web.archive.org/web/20251230094557/https://docs.pnp4nagios.org/).
 
 ### Architecture
 

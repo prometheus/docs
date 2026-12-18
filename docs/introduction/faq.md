@@ -87,7 +87,7 @@ Short answer: Don't! Use something like [Grafana Loki](https://grafana.com/oss/l
 
 Longer answer: Prometheus is a system to collect and process metrics, not an
 event logging system. The Grafana blog post
-[Logs and Metrics and Graphs, Oh My!](https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
+[Logs and Metrics and Graphs, Oh My!](https://web.archive.org/web/20240109144838/https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
 provides more details about the differences between logs and metrics.
 
 If you want to extract Prometheus metrics from application logs, Grafana Loki is designed for just that. See Loki's [metric queries](https://grafana.com/docs/loki/latest/logql/metric_queries/) documentation.

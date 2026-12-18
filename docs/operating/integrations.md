@@ -34,7 +34,7 @@ The [HTTP service discovery](/docs/operating/configuration/#http_sd_config) allo
 * [fastly-exporter](https://github.com/fastly/fastly-exporter#service-discovery): Supports discovering Fastly services.
 * [ns1_exporter](https://github.com/tjhop/ns1_exporter#http-service-discovery): Supports discovering NS1 zones.
 * [NetBox via plugin](https://github.com/FlxPeters/netbox-plugin-prometheus-sd): A plugin to expose NetBox objects as Prometheus targets.
-* [NetBox via export templates](https://www.observability.blog/post/netbox_http_service_discovery/): A guide on using NetBox export templates for HTTP service discovery.
+* [NetBox via export templates](https://web.archive.org/web/20250207145543/https://www.observability.blog/post/netbox_http_service_discovery/): A guide on using NetBox export templates for HTTP service discovery.
 
 ## Remote Endpoints and Storage
 
@@ -69,8 +69,7 @@ data volumes.
   * [Oodle](https://docs.oodle.ai/integrations/metrics/prometheus/): write
   * [OpenObserve](https://openobserve.ai/docs/ingestion/metrics/prometheus/): write
   * [OpenTSDB](https://github.com/prometheus/prometheus/tree/main/documentation/examples/remote_storage/remote_storage_adapter): write
-  * [QuasarDB](https://doc.quasardb.net/master/user-guide/integration/prometheus.html): read and write
-  * [SignalFx](https://github.com/signalfx/metricproxy#prometheus): write
+  * [QuasarDB](https://doc.quasar.ai/master/user-guide/integration/prometheus.html): read and write
   * [Splunk](https://github.com/kebe7jun/ropee): read and write
   * [Sysdig Monitor](https://docs.sysdig.com/en/docs/installation/prometheus-remote-write/): write
   * [TiKV](https://github.com/bragfoo/TiPrometheus): read and write

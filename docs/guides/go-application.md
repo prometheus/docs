@@ -5,11 +5,11 @@ nav_title: Instrumenting a Go application
 
 Prometheus has an official [Go client library](https://github.com/prometheus/client_golang) that you can use to instrument Go applications. In this guide, we'll create a simple Go application that exposes Prometheus metrics via HTTP.
 
-NOTE: For comprehensive API documentation, see the [GoDoc](https://godoc.org/github.com/prometheus/client_golang) for Prometheus' various Go libraries.
+NOTE: For comprehensive API documentation, see the [GoDoc](https://pkg.go.dev/github.com/prometheus/client_golang) for Prometheus' various Go libraries.
 
 ## Installation
 
-You can install the `prometheus`, `promauto`, and `promhttp` libraries necessary for the guide using [`go get`](https://golang.org/doc/articles/go_command.html):
+You can install the `prometheus`, `promauto`, and `promhttp` libraries necessary for the guide using [`go get`](https://go.dev/ref/mod#go-get):
 
 ```bash
 go get github.com/prometheus/client_golang/prometheus
@@ -19,7 +19,7 @@ go get github.com/prometheus/client_golang/prometheus/promhttp
 
 ## How Go exposition works
 
-To expose Prometheus metrics in a Go application, you need to provide a `/metrics` HTTP endpoint. You can use the [`prometheus/promhttp`](https://godoc.org/github.com/prometheus/client_golang/prometheus/promhttp) library's HTTP [`Handler`](https://godoc.org/github.com/prometheus/client_golang/prometheus/promhttp#Handler) as the handler function.
+To expose Prometheus metrics in a Go application, you need to provide a `/metrics` HTTP endpoint. You can use the [`prometheus/promhttp`](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus/promhttp) library's HTTP [`Handler`](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus/promhttp#Handler) as the handler function.
 
 This minimal application, for example, would expose the default metrics for Go applications via `http://localhost:2112/metrics`:
 
@@ -139,7 +139,7 @@ scrape_configs:
 
 ## Other Go client features
 
-In this guide we covered just a small handful of features available in the Prometheus Go client libraries. You can also expose other metrics types, such as [gauges](https://godoc.org/github.com/prometheus/client_golang/prometheus#Gauge) and [histograms](https://godoc.org/github.com/prometheus/client_golang/prometheus#Histogram), [non-global registries](https://godoc.org/github.com/prometheus/client_golang/prometheus#Registry), functions for [pushing metrics](https://godoc.org/github.com/prometheus/client_golang/prometheus/push) to Prometheus [PushGateways](/docs/instrumenting/pushing/), bridging Prometheus and [Graphite](https://godoc.org/github.com/prometheus/client_golang/prometheus/graphite), and more.
+In this guide we covered just a small handful of features available in the Prometheus Go client libraries. You can also expose other metrics types, such as [gauges](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#Gauge) and [histograms](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#Histogram), [non-global registries](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#Registry), functions for [pushing metrics](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus/push) to Prometheus [PushGateways](/docs/instrumenting/pushing/), bridging Prometheus and [Graphite](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus/graphite), and more.
 
 ## Summary
 

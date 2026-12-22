@@ -126,6 +126,7 @@ For notification mechanisms not natively supported by the Alertmanager, the
   * [Squadcast](https://support.squadcast.com/docs/prometheus)
   * [STOMP](https://github.com/thewillyhuman/alertmanager-stomp-forwarder)
   * [Telegram bot](https://github.com/inCaller/prometheus_bot)
+  * [Victoria Gateway](https://github.com/GordonWei/victoria-gateway): pulls the logs around an alert, summarizes them with a local LLM and matches past confirmed incidents
   * [xMatters](https://github.com/xmatters/xm-labs-prometheus)
   * [XMPP Bot](https://github.com/jelmer/prometheus-xmpp-alerts)
   * [Zenduty](https://docs.zenduty.com/docs/prometheus/)

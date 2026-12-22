@@ -25,7 +25,7 @@
     "dayjs": "^1.11.13",
     "feed": "^5.0.1",
     "gray-matter": "^4.0.3",
-    "hast-util-from-html": "^2.0.3",
+    "hast-util-from-html": "^2.1.0",
     "hast-util-select": "^6.0.4",
     "hastscript": "^9.0.1",
     "html-entities": "^2.6.0",

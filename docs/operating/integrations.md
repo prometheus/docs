@@ -144,6 +144,7 @@ you to integrate it with your existing systems or build on top of it.
 
   * [Alert analysis](https://github.com/m0nikasingh/am2ch): Stores alerts into a ClickHouse database and provides alert analysis dashboards
   * [karma](https://github.com/prymitive/karma): alert dashboard
+  * [Lapilli](https://github.com/lapilli-project/lapilli): replays alerting rules over past metrics and judges each alert against an incident record
   * [LibreDB Studio](https://github.com/libredb/libredb-studio): web-based query IDE that runs PromQL over the HTTP API and browses metrics, targets, rule groups and scrape pools
   * [Nightingale (n9e)](https://github.com/ccfos/nightingale): alerting engine that evaluates PromQL alert rules against Prometheus via its HTTP API, with web-based rule management and notification routing
   * [PushProx](https://github.com/RobustPerception/PushProx): Proxy to transverse NAT and similar network setups

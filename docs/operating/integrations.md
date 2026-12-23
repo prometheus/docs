@@ -69,6 +69,7 @@ data volumes.
   * [Oodle](https://docs.oodle.ai/integrations/metrics/prometheus/): write
   * [OpenObserve](https://openobserve.ai/docs/ingestion/metrics/prometheus/): write
   * [OpenTSDB](https://github.com/prometheus/prometheus/tree/main/documentation/examples/remote_storage/remote_storage_adapter): write
+  * [probectl](https://github.com/ctlplne/probectl/blob/main/docs/ecosystem-integrations.md#push-metrics-in-with-remote-write): write
   * [QuasarDB](https://doc.quasardb.net/master/user-guide/integration/prometheus.html): read and write
   * [SignalFx](https://github.com/signalfx/metricproxy#prometheus): write
   * [Splunk](https://github.com/kebe7jun/ropee): read and write

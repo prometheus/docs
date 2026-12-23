@@ -152,6 +152,7 @@ wide variety of JVM-based applications, for example [Kafka](http://kafka.apache.
    * [Azure Health exporter](https://github.com/matzefriedrich/az-health-exporter)
    * [BigBlueButton](https://github.com/greenstatic/bigbluebutton-exporter)
    * [Cloudflare exporter](https://gitlab.com/gitlab-org/cloudflare_exporter)
+   * [cPanel exporter](https://github.com/arabyhost/cpanel_exporter)
    * [Cryptowat exporter](https://github.com/nbarrientos/cryptowat_exporter)
    * [DigitalOcean exporter](https://github.com/metalmatze/digitalocean_exporter)
    * [Fastly exporter](https://github.com/peterbourgon/fastly-exporter)

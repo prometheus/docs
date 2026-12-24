@@ -86,9 +86,8 @@ For cases where you must push, we offer the [Pushgateway](/docs/instrumenting/pu
 Short answer: Don't! Use something like [Grafana Loki](https://grafana.com/oss/loki/) or [OpenSearch](https://opensearch.org/) instead.
 
 Longer answer: Prometheus is a system to collect and process metrics, not an
-event logging system. The Grafana blog post
-[Logs and Metrics and Graphs, Oh My!](https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
-provides more details about the differences between logs and metrics.
+event logging system. For more details about the differences between logs and
+metrics, see [Grafana documentation on metrics and telemetry](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/metrics/about-metrics/).
 
 If you want to extract Prometheus metrics from application logs, Grafana Loki is designed for just that. See Loki's [metric queries](https://grafana.com/docs/loki/latest/logql/metric_queries/) documentation.
 

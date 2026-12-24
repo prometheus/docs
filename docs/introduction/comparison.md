@@ -112,8 +112,8 @@ InfluxDB uses a variant of a [log-structured merge tree for storage with a write
 sharded by time. This is more suitable for event logging, while Prometheus's
 block-based local TSDB is optimized for monitoring time series.
 
-[Logs and Metrics and Graphs, Oh My!](https://grafana.com/blog/2016/01/05/logs-and-metrics-and-graphs-oh-my/)
-describes the differences between event logging and metrics recording.
+[Grafana documentation on metrics and telemetry](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/metrics/about-metrics/)
+provides background on metrics and telemetry.
 
 ### Architecture
 

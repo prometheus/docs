@@ -3,7 +3,7 @@
 Prometheus uses GitHub to manage reviews of pull requests.
 
 * Every commit *MUST* be signed off to agree to the [Developer Certificate of Origin (DCO)](https://developercertificate.org/). [How does it work?](https://github.com/dcoapp/app#how-it-works)
-** There is a [browser extension](https://github.com/scottrigby/dco-gh-ui) if you're making edits
+There is a [browser extension](https://github.com/scottrigby/dco-gh-ui) if you're making edits
    from the GitHub UI.
 
 * If you have a trivial fix or improvement, go ahead and create a pull request,

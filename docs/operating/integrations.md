@@ -18,7 +18,7 @@ these categories.
 ## File Service Discovery
 
 For service discovery mechanisms not natively supported by Prometheus,
-[file-based service discovery](/docs/operating/configuration/#file_sd_config) provides an interface for integrating.
+[file-based service discovery](/docs/prometheus/latest/configuration/configuration/#file_sd_config) provides an interface for integrating.
 
  * [ElastiCache](https://github.com/maxbrunet/prometheus-elasticache-sd)
  * [Kuma](https://github.com/kumahq/kuma/tree/master/app/kuma-prometheus-sd)
@@ -29,7 +29,7 @@ For service discovery mechanisms not natively supported by Prometheus,
 
 ## HTTP Service Discovery
 
-The [HTTP service discovery](/docs/operating/configuration/#http_sd_config) allows fetching targets from an HTTP endpoint.
+The [HTTP service discovery](/docs/prometheus/latest/configuration/configuration/#http_sd_config) allows fetching targets from an HTTP endpoint.
 
 * [fastly-exporter](https://github.com/fastly/fastly-exporter#service-discovery): Supports discovering Fastly services.
 * [ns1_exporter](https://github.com/tjhop/ns1_exporter#http-service-discovery): Supports discovering NS1 zones.
@@ -38,7 +38,7 @@ The [HTTP service discovery](/docs/operating/configuration/#http_sd_config) allo
 
 ## Remote Endpoints and Storage
 
-The [remote write](/docs/operating/configuration/#remote_write) and [remote read](/docs/operating/configuration/#remote_read)
+The [remote write](/docs/prometheus/latest/configuration/configuration/#remote_write) and [remote read](/docs/prometheus/latest/configuration/configuration/#remote_read)
 features of Prometheus allow transparently sending and receiving samples. This
 is primarily intended for long term storage. It is recommended that you perform
 careful evaluation of any solution in this space to confirm it can handle your
@@ -83,7 +83,7 @@ data volumes.
 ## Alertmanager Webhook Receiver
 
 For notification mechanisms not natively supported by the Alertmanager, the
-[webhook receiver](/docs/alerting/configuration/#webhook_config) allows for integration.
+[webhook receiver](/docs/alerting/latest/configuration/#webhook_config) allows for integration.
 
   * [Akmatori](https://akmatori.com/docs/integrations/alertmanager): investigates alerts with LLM agents and proposes remediation for human approval
   * [AlertINT](https://github.com/alertint/alertint-agent): correlates alerts into incidents and runs LLM triage before notifying

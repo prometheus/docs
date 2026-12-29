@@ -97,7 +97,7 @@ The last block, `scrape_configs`, controls what resources Prometheus monitors. S
 The time series data returned will detail the state and performance of the Prometheus server.
 
 For a complete specification of configuration options, see the
-[configuration documentation](/docs/operating/configuration).
+[configuration documentation](/docs/prometheus/latest/configuration/configuration/).
 
 ## Starting Prometheus
 
@@ -143,7 +143,7 @@ count(promhttp_metric_handler_requests_total)
 ```
 
 For more about the expression language, see the
-[expression language documentation](/docs/querying/basics/).
+[expression language documentation](/docs/prometheus/latest/querying/basics/).
 
 ## Using the graphing interface
 

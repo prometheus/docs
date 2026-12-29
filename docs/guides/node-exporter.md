@@ -100,6 +100,21 @@ Once Prometheus is installed you can start it up, using the `--config.file` flag
 ./prometheus --config.file=./prometheus.yml
 ```
 
+### Scraping Node Exporter on another host
+
+Prometheus pulls metrics from Node Exporter. To monitor a remote host, replace the `scrape_configs` section of the example `prometheus.yml` above. Substitute a hostname or IP address that Prometheus can reach for `node1.example.com`.
+
+```yaml
+scrape_configs:
+- job_name: node
+  static_configs:
+  - targets: ['node1.example.com:9100']
+```
+
+With the default settings, Prometheus scrapes `http://node1.example.com:9100/metrics`. Use only the host and port in `targets`.
+
+After starting Prometheus or reloading its configuration, wait for the first scrape. In the expression browser, query `up{job="node", instance="node1.example.com:9100"}` using the same address as in `targets`. A value of `1` means the scrape succeeded. If the value is `0`, check the scrape error for that instance on the Prometheus **Targets** page.
+
 ## Exploring Node Exporter metrics through the Prometheus expression browser
 
 Now that Prometheus is scraping metrics from a running Node Exporter instance, you can explore those metrics using the Prometheus UI (aka the [expression browser](/docs/visualization/browser/)). Navigate to `localhost:9090/graph` in your browser and use the main expression bar at the top of the page to enter expressions. The expression bar looks like this:

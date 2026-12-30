@@ -37,6 +37,14 @@ A metric name...
     (for a pseudo-metric that provides [metadata](https://www.robustperception.io/exposing-the-software-version-to-prometheus) about the running binary)
   * <code>data\_pipeline\_last\_record\_processed\_<b>timestamp_seconds</b></code>
     (for a timestamp that tracks the time of the latest record processed in a data processing pipeline)
+* ...SHOULD use `_total` only for counters. For example, use `http_requests_total`
+  for the number of requests received and `http_requests_in_progress` for a
+  gauge that tracks active requests.
+* ...SHOULD avoid the suffixes `_count`, `_sum`, and `_bucket`.
+  [Summaries and classic histograms](/docs/practices/histograms/#count-and-sum-of-observations)
+  automatically append `_count` and `_sum` to the metric name. Classic histograms
+  also use `_bucket` for bucket series. For example, a classic histogram named
+  `http_request_duration_seconds` already exposes `http_request_duration_seconds_count`.
 * ...MAY order its name components in a way that leads to convenient grouping when a list of metric names is sorted lexicographically, as long as all the other rules are followed. The following examples have their the common name components first so that all the related metrics are sorted together:
   * <code>prometheus\_tsdb\_head\_truncations\_closed\_total</code>
   * <code>prometheus\_tsdb\_head\_truncations\_established\_total</code>

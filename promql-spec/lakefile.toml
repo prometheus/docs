@@ -1,0 +1,10 @@
+name = "promql_spec"
+version = "0.1.0"
+defaultTargets = ["promql-spec"]
+
+[[lean_lib]]
+name = "PromQL"
+
+[[lean_exe]]
+name = "promql-spec"
+root = "Main"

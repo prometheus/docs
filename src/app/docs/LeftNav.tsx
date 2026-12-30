@@ -120,8 +120,9 @@ function buildRecursiveNav(
 
       return (
         <NavLink
-          defaultOpened={active || undefined}
-          key={doc.slug}
+          // Remount sections entering or leaving the active path to reapply defaultOpened.
+          key={`${doc.slug}:${active}`}
+          defaultOpened={active}
           href="#required-for-focus"
           label={doc.navTitle ?? doc.title}
           // We offset the children, but we do it manually via a mix of margin and padding

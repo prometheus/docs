@@ -44,6 +44,10 @@ const latoFont = Lato({
 
 export const metadata = {
   metadataBase: new URL(docsConfig.siteUrl),
+  robots:
+    process.env.CONTEXT && process.env.CONTEXT !== "production"
+      ? { index: false, follow: false }
+      : undefined,
 };
 
 const BASE_HEADER_HEIGHT_PX = 72;

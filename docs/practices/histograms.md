@@ -300,6 +300,20 @@ result is returned, but without any warning, which is a pretty bad situation to
 be in. (Hint: Avoid this “purely classic” case. If you can, ingest classic
 histograms as NHCB. Or instrument with native histograms in the first place.)
 
+To plot the cumulative percentage of requests at each bucket boundary, keep
+the `le` label when aggregating the buckets. This example assumes all instances
+of the `api` job use the same bucket boundaries:
+
+      100 * sum by (le) (rate(http_request_duration_seconds_bucket{job="api"}[5m]))
+    /
+      scalar(sum(rate(http_request_duration_seconds_count{job="api"}[5m])))
+
+The numerator has one series per `le` value. The denominator's `sum` returns
+a single series without labels, so it would match none of those series by
+default. With `scalar()`, Prometheus divides each bucket's rate by the same
+total request rate. A value of 95 for `le="0.3"` means that 95% of requests
+took at most 300ms. The `+Inf` bucket reaches 100% whenever there is traffic.
+
 ## Apdex score
 
 When reading about fractions of requests served within a certain duration

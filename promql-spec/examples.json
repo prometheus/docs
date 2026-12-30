@@ -1,0 +1,19 @@
+{
+  "series": [
+    {"labels": {"__name__": "up", "job": "a"}, "samples": [[0, "1"], [60000, "Stale"], [120000, "3"]]},
+    {"labels": {"__name__": "requests_total", "job": "a"}, "samples": [[0, "0"], [15000, "10"], [30000, "20"], [45000, "5"], [60000, "15"]]},
+    {"labels": {"__name__": "errors", "job": "a", "code": "500"}, "samples": [[0, "1"]]},
+    {"labels": {"__name__": "errors", "job": "a", "code": "503"}, "samples": [[0, "2"]]},
+    {"labels": {"__name__": "limits", "job": "a", "team": "x"}, "samples": [[0, "10"]]}
+  ],
+  "queries": [
+    {"query": "up", "start_ms": 59999, "end_ms": 59999, "step_ms": 1000},
+    {"query": "up", "start_ms": 60000, "end_ms": 60000, "step_ms": 1000},
+    {"query": "count_over_time(requests_total[1m])", "start_ms": 60000, "end_ms": 60000, "step_ms": 1000},
+    {"query": "increase(requests_total[1m])", "start_ms": 60000, "end_ms": 60000, "step_ms": 1000},
+    {"query": "errors + on(job) limits", "start_ms": 0, "end_ms": 0, "step_ms": 1000},
+    {"query": "errors + on(job) group_left(team) limits", "start_ms": 0, "end_ms": 0, "step_ms": 1000},
+    {"query": "errors > 1", "start_ms": 0, "end_ms": 0, "step_ms": 1000},
+    {"query": "errors > bool 1", "start_ms": 0, "end_ms": 0, "step_ms": 1000}
+  ]
+}

@@ -33,6 +33,11 @@ const trainingProviders: ProviderCardProps[] = [
     url: "https://training.linuxfoundation.org/training/monitoring-systems-and-services-with-prometheus-lfs241/",
   },
   {
+    name: "OnCallReady",
+    logo: "/assets/commercial-support-logos/oncallready.svg",
+    url: "https://oncallready.dev/learn/observability-i-prometheus-and-promql/",
+  },
+  {
     name: "PromLabs",
     logo: "/assets/commercial-support-logos/promlabs.svg",
     url: "https://training.promlabs.com/",

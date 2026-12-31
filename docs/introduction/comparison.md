@@ -66,9 +66,13 @@ well for many short-lived, frequently changing sets of time series.
 ### Summary
 
 Prometheus offers a richer data model and query language, in addition to being
-easier to run and integrate into your environment. If you want a clustered
-solution that can hold historical data long term, Graphite may be a better
-choice.
+easier to run and integrate into your environment. Local retention is
+configurable, and for long-term storage beyond that, or for a clustered setup,
+Prometheus can write to
+[remote storage systems](/docs/prometheus/latest/storage/#remote-storage-integrations).
+Graphite may still be a better choice if you want a passive time series
+database and prefer to handle scraping, alerting, and other concerns with
+external components.
 
 
 ## Prometheus vs. InfluxDB

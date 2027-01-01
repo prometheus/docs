@@ -27,14 +27,12 @@ OpenTelemetry SDKs and instrumentation libraries can be usually configured via [
 
 ```shell
 export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-export OTEL_EXPORTER_OTLP_METRICS_ENDPOINT=http://localhost:9090/api/v1/otlp
+export OTEL_EXPORTER_OTLP_METRICS_ENDPOINT=http://localhost:9090/api/v1/otlp/v1/metrics
 ```
 
 Note:
 
-* The [OpenTelemtry specification](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.50.0/specification/protocol/exporter.md#endpoint-urls-for-otlphttp) states that the  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT env var must be used as a base URL. The signal `/v1/metrics` is automatically appended
-* See also: [opentelemetry-python #2443](https://github.com/open-telemetry/opentelemetry-python/issues/2443)
-
+* `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` is used as-is, so it must include the `/v1/metrics` suffix. Only the generic `OTEL_EXPORTER_OTLP_ENDPOINT` is a base URL to which `/v1/metrics` is appended. See the [OpenTelemetry specification](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.50.0/specification/protocol/exporter.md#endpoint-urls-for-otlphttp).
 
 Turn off traces and logs:
 

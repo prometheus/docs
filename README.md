@@ -13,6 +13,7 @@ The documentation hosted on this website is pulled together from multiple reposi
 * The main documentation contents are located in the [`docs`](docs) directory of this repository.
 * Documentation concerning the Prometheus server is [maintained in the Prometheus server repository](https://github.com/prometheus/prometheus/tree/main/docs) and cloned into the website at build time.
 * Documentation concerning the Alertmanager server is [maintained in the Alertmanager server repository](https://github.com/prometheus/alertmanager/tree/main/docs) and cloned into the website at build time.
+* The governance page is [maintained in the governance repository](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md) and fetched into the website at build time (see [`docs-config.ts`](docs-config.ts)).
 
 As a guideline, please keep the documentation generally applicable and avoid use-case-specific changes.
 
@@ -53,14 +54,14 @@ To build the website, run:
 npm run build-all
 ```
 
-This cleans any previous build artifacts, fetches the latest documentation from the Prometheus and Alertmanager repositories, fetches information about available downloads (for the Download page), builds the website, and then indexes it (for the built-in [Pagefind](https://pagefind.app/)-based search functionality).
+This cleans any previous build artifacts, fetches the latest documentation from the Prometheus, Alertmanager, and governance repositories, fetches information about available downloads (for the Download page), builds the website, and then indexes it (for the built-in [Pagefind](https://pagefind.app/)-based search functionality).
 
 The final output is a static website in the `out` directory.
 
 You can also run each of these build steps separately:
 
 * `npm run clean` - Cleans any build output and generated files from previous runs.
-* `npm run fetch-repo-docs` - Fetches the latest documentation from the Prometheus and Alertmanager repositories.
+* `npm run fetch-repo-docs` - Fetches the latest documentation from the Prometheus, Alertmanager, and governance repositories (as configured in [`docs-config.ts`](docs-config.ts)).
 * `npm run fetch-downloads-info` - Fetches information about available downloads (for the Download page).
 * `npm run build` - Builds the website. When using `npm`, this automatically also runs the `postbuild` script, which generates [Pagefind](https://pagefind.app/) search indexes. If you are using `pnpm`, you will either need to run `npm run postbuild` manually, or set the [`enablePrePostScripts` option](https://pnpm.io/cli/run#pnpm-workspaceyaml-settings) in your `pnpm-workspace.yaml` file.
 

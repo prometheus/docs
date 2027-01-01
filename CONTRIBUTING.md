@@ -6,14 +6,28 @@ Prometheus uses GitHub to manage reviews of pull requests.
 ** There is a [browser extension](https://github.com/scottrigby/dco-gh-ui) if you're making edits
    from the GitHub UI.
 
-* If you have a trivial fix or improvement, go ahead and create a pull request,
-  addressing (with `@...`) the maintainer of this repository (see
-  [MAINTAINERS.md](MAINTAINERS.md)) in the description of the pull request.
+* If you have a fix or improvement, open a pull request from your fork. See
+  [docs/guides/contributing.md](docs/guides/contributing.md) for general
+  Prometheus contributor guidelines, [markdown-guide.md](markdown-guide.md) for
+  site formatting and linking rules, and [blog/README.md](blog/README.md) for
+  blog guidelines.
 
-* If you plan to do something more involved, first discuss your ideas
-  on our [mailing list](https://groups.google.com/forum/?fromgroups#!forum/prometheus-developers).
-  This will avoid unnecessary work and surely give you and us a good deal
-  of inspiration.
+* For larger changes, discuss your ideas first: find a sponsor and open a
+  [blog post proposal](https://github.com/prometheus/docs/issues/new?template=blog-post-proposal.yml)
+  for blog posts (see [blog/README.md](blog/README.md#how-to-contribute)), use
+  the
+  [proposal process](https://github.com/prometheus/proposals/blob/main/proposals/0001-proposal-process.md)
+  for specification or design proposals, or start a thread on the
+  [developer mailing list](https://groups.google.com/forum/?fromgroups#!forum/prometheus-developers).
 
-* Generally, the documents you see on <https://prometheus.io> are sourced from this repository. The only exception are the documentation pages that are versioned per Prometheus release. Those are sourced in [the docs directory of the prometheus/prometheus repository](https://github.com/prometheus/prometheus/tree/main/docs) for the related version.
+* Generally, the documents you see on <https://prometheus.io> are sourced from
+  this repository. Exceptions are versioned component docs in the `docs`
+  directories of
+  [prometheus/prometheus](https://github.com/prometheus/prometheus/tree/main/docs)
+  and
+  [prometheus/alertmanager](https://github.com/prometheus/alertmanager/tree/main/docs),
+  and the governance page in
+  [prometheus/governance](https://github.com/prometheus/governance/blob/main/GOVERNANCE.md)
+  (see [docs-config.ts](docs-config.ts) and
+  [README.md](README.md#contributing-changes)).
 

@@ -2,8 +2,6 @@
 title: Contributing
 ---
 
-# Contributor's guide
-
 This document provides general guidelines for contributors of all experience
 levels.
 
@@ -209,9 +207,10 @@ Prometheus contributions stick to the following:
 - Use proper English grammar and punctuation. Don’t needlessly abbreviate.
   - BAD: `// batchQueue full, try again later`
   - GOOD: `// The batchQueue is full, so we need to try again later.`
-- In Markdown, limit line length to 80 characters, instead of one line per 
-  paragraph, unless the line ends in a URL. It makes commenting in reviews so 
-  much easier.
+- In Markdown, match the line-wrapping style of the file you are editing (for
+  example, some spec and guide files use one line per paragraph or are
+  formatted by `mdox`). Otherwise, limit line length to 80 characters unless
+  the line ends in a URL, which makes commenting in reviews easier.
 
 
 ### Go style guide

@@ -52,7 +52,7 @@ Save that password somewhere, we will use it in the next steps!
 ## Creating web.yml
 
 Let's create a web.yml file
-([documentation](https://prometheus.io/docs/prometheus/latest/configuration/https/)),
+([documentation](/docs/prometheus/latest/configuration/https/)),
 with the following content:
 
 ```yaml

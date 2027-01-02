@@ -36,7 +36,7 @@ Fill out the appropriate information at the prompts, and make sure to enter `exa
 
 ## Prometheus configuration
 
-Below is an example [`web-config.yml`](https://prometheus.io/docs/prometheus/latest/configuration/https/) configuration file. With this configuration, Prometheus will serve all its endpoints behind TLS.
+Below is an example [`web-config.yml`](/docs/prometheus/latest/configuration/https/) configuration file. With this configuration, Prometheus will serve all its endpoints behind TLS.
 
 ```yaml
 tls_server_config:

@@ -220,9 +220,9 @@ The service discovery makes no assumptions about your Swarm stack, in such a way
 that given proper configuration, this should be pluggable to any existing stack.
 
 [state]:https://docs.docker.com/engine/swarm/how-swarm-mode-works/swarm-task-states/
-[rela]:https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config
+[rela]:/docs/prometheus/latest/configuration/configuration/#relabel_config
 [swarm]:https://docs.docker.com/engine/swarm/
-[swarmsd]:https://prometheus.io/docs/prometheus/latest/configuration/configuration/#dockerswarm_sd_config
+[swarmsd]:/docs/prometheus/latest/configuration/configuration/#dockerswarm_sd_config
 [dockermetrics]:https://docs.docker.com/config/daemon/prometheus/
 [cad]:https://github.com/google/cadvisor
-[setup]:https://prometheus.io/docs/prometheus/latest/getting_started/
+[setup]:/docs/prometheus/latest/getting_started/
